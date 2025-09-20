@@ -1,0 +1,16 @@
+{
+  "system": {
+    "log_level": "INFO",
+    "version": "1.0.0",
+    "preload_components": false
+  },
+  "api": {
+    "host": "0.0.0.0",
+    "port": 5010,
+    "debug": false,
+    "auto_open_browser": false
+  },
+  "data_dir": "data",
+  "admin_token": "admin123",
+  "background_workers": 4
+}

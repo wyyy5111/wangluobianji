@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻推荐系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .news-card {
+            transition: transform 0.2s ease-in-out;
+        }
+        .news-card:hover {
+            transform: translateY(-4px);
+        }
+        .news-meta {
+            font-size: 0.875rem;
+            color: #666;
+        }
+        .sentiment-positive { color: #10B981; }
+        .sentiment-negative { color: #EF4444; }
+        .sentiment-neutral { color: #6B7280; }
+        .topic-tag {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background-color: #E5E7EB;
+            color: #374151;
+            margin-right: 4px;
+            margin-bottom: 4px;
+            display: inline-block;
+        }
+        .keyword-tag {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background-color: #F3F4F6;
+            color: #4B5563;
+            margin-right: 4px;
+            margin-bottom: 4px;
+            display: inline-block;
+        }
+        .score-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
+            <h1 class="text-2xl font-bold text-gray-900">智能新闻推荐</h1>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <div class="flex items-center space-x-4">
+                <input type="text" id="userId" placeholder="输入用户ID获取个性化推荐" 
+                       class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button onclick="loadRecommendations()" 
+                        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    获取推荐
+                </button>
+            </div>
+        </div>
+
+        <div id="recommendationsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 推荐新闻卡片将在这里动态生成 -->
+        </div>
+    </main>
+
+    <script>
+        function loadRecommendations() {
+            const userId = document.getElementById('userId').value.trim();
+            const url = userId ? `/api/recommendations?user_id=${userId}` : '/api/recommendations';
+            
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code === 200 && data.data.recommendations) {
+                        displayRecommendations(data.data.recommendations);
+                    } else {
+                        throw new Error(data.message || '获取推荐失败');
+                    }
+                })
+                .catch(error => {
+                    alert('获取推荐失败: ' + error.message);
+                });
+        }
+
+        function displayRecommendations(recommendations) {
+            const container = document.getElementById('recommendationsList');
+            container.innerHTML = '';
+
+            recommendations.forEach(news => {
+                const card = document.createElement('div');
+                card.className = 'news-card bg-white rounded-lg shadow-md overflow-hidden relative';
+                
+                // 计算情感分析的样式类
+                const sentimentClass = news.analysis_result?.sentiment === '积极' ? 'sentiment-positive' : 
+                                     news.analysis_result?.sentiment === '消极' ? 'sentiment-negative' : 
+                                     'sentiment-neutral';
+                
+                // 格式化发布时间
+                const publishDate = new Date(news.publish_time);
+                const formattedDate = publishDate.toLocaleDateString('zh-CN', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                card.innerHTML = `
+                    <div class="p-6">
+                        ${news.analysis_result?.comprehensive_score ? 
+                          `<div class="score-badge">${news.analysis_result.comprehensive_score.toFixed(1)}分</div>` : ''}
+                        <h2 class="text-xl font-semibold mb-2 text-gray-900">
+                            <a href="${news.url}" target="_blank" class="hover:text-blue-600">
+                                ${news.title}
+                            </a>
+                        </h2>
+                        <p class="text-gray-600 mb-4 line-clamp-3">${news.content}</p>
+                        
+                        <div class="news-meta space-y-2">
+                            <div class="flex items-center space-x-2 text-sm">
+                                <span class="text-gray-500">${news.source_name}</span>
+                                <span class="text-gray-300">|</span>
+                                <span class="text-gray-500">${news.category}</span>
+                                <span class="text-gray-300">|</span>
+                                <span class="text-gray-500">${formattedDate}</span>
+                            </div>
+                            
+                            ${news.analysis_result ? `
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <span class="${sentimentClass}">
+                                        ${news.analysis_result.sentiment}
+                                    </span>
+                                </div>
+                                
+                                <div class="flex flex-wrap gap-1 mt-2">
+                                    ${news.analysis_result.topics?.map(topic => 
+                                        `<span class="topic-tag">${topic}</span>`
+                                    ).join('') || ''}
+                                </div>
+                                
+                                <div class="flex flex-wrap gap-1 mt-2">
+                                    ${news.analysis_result.keywords?.map(keyword => 
+                                        `<span class="keyword-tag">${keyword}</span>`
+                                    ).join('') || ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // 页面加载时自动获取推荐
+        window.addEventListener('load', loadRecommendations);
+    </script>
+</body>
+</html>

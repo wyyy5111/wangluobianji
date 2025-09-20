@@ -1,0 +1,141 @@
+2025-09-18 11:38:56 - LoggerManager - INFO - 日志管理器初始化完成
+2025-09-18 11:38:56 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-18 11:38:56 - NewsAI_Analyzer - INFO - 启动API服务...
+2025-09-18 11:39:24 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-18 11:39:24 - DataStorage - INFO - 数据库初始化完成
+2025-09-18 11:39:24 - DataStorage - INFO - 数据存储初始化完成，数据库路径: data\news_ai.db
+2025-09-18 11:39:24 - APIService - INFO - API服务初始化完成，将在 0.0.0.0:5001 运行
+2025-09-18 11:39:24 - APIService - INFO - API服务启动中... 访问地址: http://0.0.0.0:5001
+2025-09-18 11:39:24 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://10.16.240.41:5001
+2025-09-18 11:39:24 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-18 11:39:50 - LoggerManager - INFO - 日志管理器初始化完成
+2025-09-18 11:39:50 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-18 11:39:50 - LoggerManager - INFO - 日志系统正在关闭
+2025-09-18 12:33:33 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 12:33:33] "GET / HTTP/1.1" 200 -
+2025-09-18 12:33:34 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 12:33:34] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-18 12:33:43 - werkzeug - INFO - 10.14.59.179 - - [18/Sep/2025 12:33:43] "GET / HTTP/1.1" 200 -
+2025-09-18 12:33:43 - werkzeug - INFO - 10.14.59.179 - - [18/Sep/2025 12:33:43] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-18 12:33:50 - werkzeug - INFO - 10.14.59.179 - - [18/Sep/2025 12:33:50] "GET / HTTP/1.1" 200 -
+2025-09-18 12:35:44 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 12:35:44] "GET / HTTP/1.1" 200 -
+2025-09-18 17:40:37 - LoggerManager - INFO - 日志管理器初始化完成
+2025-09-18 17:40:37 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-18 17:40:37 - NewsAI_Analyzer - INFO - 启动API服务...
+2025-09-18 17:40:40 - LoggerManager - INFO - 日志系统正在关闭
+2025-09-18 17:40:51 - LoggerManager - INFO - 日志管理器初始化完成
+2025-09-18 17:40:51 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-18 17:40:51 - NewsAI_Analyzer - INFO - 启动API服务...
+2025-09-18 17:41:11 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-18 17:41:11 - DataStorage - INFO - 数据库初始化完成
+2025-09-18 17:41:11 - DataStorage - INFO - 数据存储初始化完成，数据库路径: data\news_ai.db
+2025-09-18 17:41:11 - APIService - INFO - API服务初始化完成，将在 0.0.0.0:5010 运行
+2025-09-18 17:41:11 - APIService - INFO - API服务启动中... 访问地址: http://0.0.0.0:5010
+2025-09-18 17:41:11 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5010
+ * Running on http://10.14.15.15:5010
+2025-09-18 17:41:11 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-18 17:42:03 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 17:42:03] "GET / HTTP/1.1" 200 -
+2025-09-18 17:42:07 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 17:42:07] "GET /api/health HTTP/1.1" 200 -
+2025-09-18 17:42:07 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 17:42:07] "GET /api/analysis/history?days=30&limit=20 HTTP/1.1" 200 -
+2025-09-18 17:42:07 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 17:42:07] "GET /api/categories HTTP/1.1" 200 -
+2025-09-18 17:42:08 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 17:42:08] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-18 20:58:33 - LoggerManager - INFO - 日志管理器初始化完成
+2025-09-18 20:58:33 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-18 20:58:33 - NewsAI_Analyzer - INFO - 启动API服务...
+2025-09-18 20:58:36 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 20:58:36] "GET / HTTP/1.1" 200 -
+2025-09-18 20:58:37 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 20:58:37] "GET /api/analysis/history?days=30&limit=20 HTTP/1.1" 200 -
+2025-09-18 20:58:37 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 20:58:37] "GET /api/health HTTP/1.1" 200 -
+2025-09-18 20:58:37 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 20:58:37] "GET /api/categories HTTP/1.1" 200 -
+2025-09-18 20:58:50 - APIService - ERROR - 初始化NewsAnalyzer失败: No module named 'transformers'
+Traceback (most recent call last):
+  File "C:\Users\33387\Desktop\每日算法2\Py0915\NewsAI_Analyzer\src\api\api_service.py", line 450, in analyze_text
+    from src.analysis.news_analyzer import NewsAnalyzer
+  File "C:\Users\33387\Desktop\每日算法2\Py0915\NewsAI_Analyzer\src\analysis\news_analyzer.py", line 20, in <module>
+    from src.models.text_model import TextModel
+  File "C:\Users\33387\Desktop\每日算法2\Py0915\NewsAI_Analyzer\src\models\text_model.py", line 25, in <module>
+    from transformers import BertTokenizer, BertForSequenceClassification
+ModuleNotFoundError: No module named 'transformers'
+2025-09-18 20:58:50 - werkzeug - INFO - 127.0.0.1 - - [18/Sep/2025 20:58:50] "[35m[1mPOST /api/analysis HTTP/1.1[0m" 500 -
+2025-09-18 20:58:57 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-18 20:58:57 - DataStorage - INFO - 数据库初始化完成
+2025-09-18 20:58:57 - DataStorage - INFO - 数据存储初始化完成，数据库路径: data\news_ai.db
+2025-09-18 20:58:57 - APIService - INFO - API服务初始化完成，将在 0.0.0.0:5010 运行
+2025-09-18 20:58:57 - APIService - INFO - API服务启动中... 访问地址: http://0.0.0.0:5010
+2025-09-18 20:58:58 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5010
+ * Running on http://10.14.15.15:5010
+2025-09-18 20:58:58 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-20 18:41:54 - LoggerManager - INFO - 日志管理器初始化完成
+2025-09-20 18:41:54 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-20 18:41:54 - NewsAI_Analyzer - INFO - 启动API服务...
+2025-09-20 18:42:04 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-20 18:42:04 - DataStorage - INFO - 数据库初始化完成
+2025-09-20 18:42:04 - DataStorage - INFO - 数据存储初始化完成，数据库路径: data\news_ai.db
+2025-09-20 18:42:04 - APIService - INFO - API服务初始化完成，将在 0.0.0.0:5001 运行
+2025-09-20 18:42:04 - APIService - INFO - API服务启动中... 访问地址: http://0.0.0.0:5001
+2025-09-20 18:42:04 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://10.16.240.41:5001
+2025-09-20 18:42:04 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-20 18:42:05 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:42:05] "GET / HTTP/1.1" 200 -
+2025-09-20 18:42:05 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:42:05] "GET /api/analysis/history?days=30&limit=20 HTTP/1.1" 200 -
+2025-09-20 18:42:05 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:42:05] "GET /api/categories HTTP/1.1" 200 -
+2025-09-20 18:42:05 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:42:05] "GET /api/health HTTP/1.1" 200 -
+2025-09-20 18:42:05 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:42:05] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-20 18:42:18 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:42:18] "GET /?ide_webview_request_time=1758364938062 HTTP/1.1" 200 -
+2025-09-20 18:42:18 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:42:18] "GET /api/analysis/history?days=30&limit=20 HTTP/1.1" 200 -
+2025-09-20 18:42:18 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:42:18] "GET /api/categories HTTP/1.1" 200 -
+2025-09-20 18:42:18 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:42:18] "GET /api/health HTTP/1.1" 200 -
+2025-09-20 18:42:18 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:42:18] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2025-09-20 18:56:11 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:56:11] "GET / HTTP/1.1" 200 -
+2025-09-20 18:56:11 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:56:11] "GET /api/analysis/history?days=30&limit=20 HTTP/1.1" 200 -
+2025-09-20 18:56:11 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:56:11] "GET /api/categories HTTP/1.1" 200 -
+2025-09-20 18:56:11 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 18:56:11] "GET /api/health HTTP/1.1" 200 -
+2025-09-20 19:03:38 - LoggerManager - INFO - 日志管理器初始化完成
+2025-09-20 19:03:38 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-20 19:03:38 - NewsAI_Analyzer - INFO - 启动API服务...
+2025-09-20 19:03:39 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-20 19:03:39 - DataStorage - INFO - 数据库初始化完成
+2025-09-20 19:03:39 - DataStorage - INFO - 数据存储初始化完成，数据库路径: data\news_ai.db
+2025-09-20 19:03:39 - LoggerManager - INFO - 日志系统正在关闭
+2025-09-20 19:05:10 - LoggerManager - INFO - 日志管理器初始化完成
+2025-09-20 19:05:10 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-20 19:05:10 - NewsAI_Analyzer - INFO - 启动API服务...
+2025-09-20 19:05:11 - LoggerManager - INFO - 全局日志级别已设置为: INFO
+2025-09-20 19:05:11 - DataStorage - INFO - 数据库初始化完成
+2025-09-20 19:05:11 - DataStorage - INFO - 数据存储初始化完成，数据库路径: data\news_ai.db
+2025-09-20 19:05:11 - APIService - INFO - API服务初始化完成，将在 0.0.0.0:5001 运行
+2025-09-20 19:05:11 - APIService - INFO - API服务启动中... 访问地址: http://0.0.0.0:5001
+2025-09-20 19:05:11 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://10.16.240.41:5001
+2025-09-20 19:05:11 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-20 19:05:13 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:05:13] "GET / HTTP/1.1" 200 -
+2025-09-20 19:05:13 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:05:13] "GET /api/categories HTTP/1.1" 200 -
+2025-09-20 19:05:13 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:05:13] "GET /api/analysis/history?days=30&limit=20 HTTP/1.1" 200 -
+2025-09-20 19:05:13 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:05:13] "GET /api/health HTTP/1.1" 200 -
+2025-09-20 19:05:23 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:05:23] "GET /?ide_webview_request_time=1758366323655 HTTP/1.1" 200 -
+2025-09-20 19:05:23 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:05:23] "GET /api/health HTTP/1.1" 200 -
+2025-09-20 19:05:23 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:05:23] "GET /api/analysis/history?days=30&limit=20 HTTP/1.1" 200 -
+2025-09-20 19:05:23 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:05:23] "GET /api/categories HTTP/1.1" 200 -
+2025-09-20 19:05:23 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:05:23] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2025-09-20 19:46:29 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:46:29] "GET / HTTP/1.1" 200 -
+2025-09-20 19:46:29 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:46:29] "GET /api/analysis/history?days=30&limit=20 HTTP/1.1" 200 -
+2025-09-20 19:46:29 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:46:29] "GET /api/categories HTTP/1.1" 200 -
+2025-09-20 19:46:29 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:46:29] "GET /api/health HTTP/1.1" 200 -
+2025-09-20 19:46:33 - APIService - ERROR - 初始化NewsAnalyzer失败: No module named 'transformers'
+Traceback (most recent call last):
+  File "C:\Users\33387\Desktop\每日算法2\Py0915\NewsAI_Analyzer\src\api\api_service.py", line 658, in analyze_text
+    from src.analysis.news_analyzer import NewsAnalyzer
+  File "C:\Users\33387\Desktop\每日算法2\Py0915\NewsAI_Analyzer\src\analysis\news_analyzer.py", line 20, in <module>
+    from src.models.text_model import TextModel
+  File "C:\Users\33387\Desktop\每日算法2\Py0915\NewsAI_Analyzer\src\models\text_model.py", line 25, in <module>
+    from transformers import BertTokenizer, BertForSequenceClassification
+ModuleNotFoundError: No module named 'transformers'
+2025-09-20 19:46:35 - werkzeug - INFO - 127.0.0.1 - - [20/Sep/2025 19:46:35] "GET /api/analysis?text=这服务态度太差了，我再也不会来了 HTTP/1.1" 200 -

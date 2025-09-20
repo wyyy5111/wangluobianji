@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NewsAI_Analyzer · 文本分析控制台</title>
+  <style>
+    :root { --bg:#0f172a; --card:#111827; --muted:#94a3b8; --text:#e5e7eb; --primary:#22d3ee; --accent:#a78bfa; --ok:#34d399; --error:#fb7185; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Microsoft YaHei", sans-serif; background: linear-gradient(180deg, #0b1022, #0f172a 30%, #0f172a 100%); color: var(--text); }
+    .container { max-width: 980px; margin: 40px auto; padding: 0 16px; }
+    .hero { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom: 24px; }
+    .title { font-size: 28px; font-weight: 700; letter-spacing: .5px; }
+    .subtitle { color: var(--muted); margin-top: 6px; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) { .grid-3 { grid-template-columns: 1fr 1fr 1fr; } }
+    .section-title { margin:0 0 10px 0; }
+    .kpis { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+    .kpi { padding:8px 10px; border-radius:10px; background: rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); font-weight:600; }
+    .legend { display:flex; gap:12px; font-size:12px; color: var(--muted); margin-top:8px; align-items:center; flex-wrap:wrap; }
+    .dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px; }
+    .pos { color:#34d399; }
+    .neu { color:#cbd5e1; }
+    .neg { color:#fb7185; }
+    canvas#trendChart { width:100%; height:220px; background:#0b1020; border:1px solid rgba(255,255,255,0.08); border-radius:10px; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; border:1px solid rgba(255,255,255,0.12); font-size:12px; margin-right:6px; }
+    .badge.pos { border-color: rgba(52,211,153,0.4); color:#34d399; }
+    .badge.neu { border-color: rgba(203,213,225,0.3); color:#cbd5e1; }
+    .badge.neg { border-color: rgba(251,113,133,0.5); color:#fb7185; }
+    .kw { display:inline-block; padding:6px 10px; border-radius:999px; background: rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); margin:4px; font-size:12px; }
+    .input, select { background:#0b1020; color:var(--text); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:8px 10px; }
+    .list-simple { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+    .item { padding:10px; border-radius:10px; background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <div class="title">NewsAI_Analyzer 控制台</div>
+        <div class="subtitle">一个轻量的 Web 界面：输入文本 → 服务端分析 → 实时查看结果</div>
+      </div>
+      <div class="pill">状态：<span id="status" class="status">检查中...</span></div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h3 style="margin:0 0 10px 0">文本情感分析</h3>
+        <textarea id="inputText" placeholder="在这里输入要分析的文本，例如：这服务态度太差了，我再也不会来了"></textarea>
+        <div class="row">
+          <button class="btn" id="analyzeBtn">立即分析</button>
+          <span class="muted">支持中文文本；服务端将返回情感标签与分数。</span>
+        </div>
+        <div id="result" style="margin-top:14px; display:none;">
+          <div class="muted" style="margin-bottom:8px;">分析结果：</div>
+          <pre id="resultPre"></pre>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3 style="margin:0 0 10px 0">快速入口</h3>
+        <div class="list">
+          <a href="/api/health" target="_blank">/api/health</a>
+          <a href="/api/status" target="_blank">/api/status</a>
+          <a href="/api/analysis?text=这服务态度太差了，我再也不会来了" target="_blank">/api/analysis?text=...</a>
+        </div>
+        <div class="muted" style="margin-top:12px;">提示：以上链接直接返回 JSON，可用于调试接口。</div>
+      </aside>
+    </div>
+
+    <section class="card">
+      <h3 class="section-title">分析概览</h3>
+      <div class="kpis" id="kpiBox">
+        <div class="kpi">正面：<span id="kpiPos">-</span></div>
+        <div class="kpi">中性：<span id="kpiNeu">-</span></div>
+        <div class="kpi">负面：<span id="kpiNeg">-</span></div>
+        <div class="kpi">合计：<span id="kpiTotal">-</span></div>
+      </div>
+      <div class="grid-3" style="margin-top:12px;">
+        <div class="card">
+          <h4 class="section-title">情感趋势</h4>
+          <canvas id="trendChart"></canvas>
+          <div class="legend">
+            <span><i class="dot" style="background:#34d399"></i>正面</span>
+            <span><i class="dot" style="background:#cbd5e1"></i>中性</span>
+            <span><i class="dot" style="background:#fb7185"></i>负面</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4 class="section-title">关键词 TOP</h4>
+          <div id="kwList"></div>
+        </div>
+        <div class="card">
+          <h4 class="section-title">最新分析</h4>
+          <ul class="list-simple" id="latestList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px;">
+      <h3 class="section-title">新闻检索</h3>
+      <div style="display:grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr auto; gap:10px; align-items:center;">
+        <input class="input" id="qInput" placeholder="关键词，例如：A股、人工智能" />
+        <select id="categorySelect">
+          <option value="">全部分类</option>
+        </select>
+        <input class="input" id="sourceInput" placeholder="来源（可选）" />
+        <input class="input" type="date" id="startDate" />
+        <input class="input" type="date" id="endDate" />
+        <button class="btn" id="searchBtn">搜索</button>
+      </div>
+      <div style="margin-top:12px;">
+        <ul class="list-simple" id="searchResults"></ul>
+        <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+          <button class="btn" id="prevPage">上一页</button>
+          <button class="btn" id="nextPage">下一页</button>
+          <span class="muted" id="pageInfo">第 -/- 页</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">© 2025 NewsAI_Analyzer · 本页面为内置简易前端（Flask template），可按需美化与扩展</div>
+  </div>
+
+  <script>
+    async function checkHealth() {
+      const el = document.getElementById('status');
+      try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        if (data.status === 'ok') {
+          el.textContent = '正常';
+          el.className = 'status ok';
+        } else if (data.status === 'degraded') {
+          el.textContent = '降级';
+          el.className = 'status warn';
+        } else {
+          el.textContent = '异常';
+          el.className = 'status bad';
+        }
+      } catch (e) {
+        el.textContent = '不可用';
+        el.className = 'status bad';
+      }
+    }
+
+    async function analyze() {
+      const text = document.getElementById('inputText').value.trim();
+      if (!text) {
+        alert('请输入要分析的文本');
+        return;
+        }
+      const btn = document.getElementById('analyzeBtn');
+      const result = document.getElementById('result');
+      const pre = document.getElementById('resultPre');
+      btn.disabled = true; btn.textContent = '分析中...';
+      try {
+        const res = await fetch('/api/analysis', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text })
+        });
+        const data = await res.json();
+        result.style.display = 'block';
+        pre.textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+        result.style.display = 'block';
+        pre.textContent = JSON.stringify({ status: 'error', message: String(e) }, null, 2);
+      } finally {
+        btn.disabled = false; btn.textContent = '立即分析';
+      }
+    }
+
+    document.getElementById('analyzeBtn').addEventListener('click', analyze);
+    checkHealth();
+
+    // 仪表盘：拉取 /api/analysis/history 并渲染
+    async function fetchAnalysisHistory() {
+      try {
+        const res = await fetch('/api/analysis/history?days=30&limit=20');
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message || '获取分析历史失败');
+        const s = (data.summary || {}).sentiments || { '正面':0, '中性':0, '负面':0 };
+        const total = (data.summary || {}).total || 0;
+        document.getElementById('kpiPos').textContent = s['正面'] ?? 0;
+        document.getElementById('kpiNeu').textContent = s['中性'] ?? 0;
+        document.getElementById('kpiNeg').textContent = s['负面'] ?? 0;
+        document.getElementById('kpiTotal').textContent = total;
+        renderTrendChart(data.timeseries || []);
+        renderKeywords(data.top_keywords || []);
+        renderLatest(data.latest || []);
+      } catch (e) {
+        console.warn('analysis/history 加载失败:', e);
+      }
+    }
+
+    function renderTrendChart(series) {
+      const canvas = document.getElementById('trendChart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.clientWidth || 600;
+      const H = canvas.clientHeight || 220;
+      canvas.width = W; canvas.height = H;
+      ctx.clearRect(0,0,W,H);
+      // 轴与边距
+      const pad = 24;
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad, pad); ctx.lineTo(pad, H-pad); ctx.lineTo(W-pad, H-pad); ctx.stroke();
+      if (!series.length) return;
+      // 计算最大值
+      let maxV = 0;
+      series.forEach(d => { maxV = Math.max(maxV, d.pos||0, d.neu||0, d.neg||0); });
+      maxV = Math.max(1, maxV);
+      const n = series.length;
+      const xStep = (W - 2*pad) / Math.max(1, n-1);
+      // 绘制某条曲线
+      const drawLine = (key, color) => {
+        ctx.beginPath();
+        series.forEach((d, i) => {
+          const x = pad + i * xStep;
+          const y = H - pad - ( (d[key]||0) / maxV ) * (H - 2*pad);
+          if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        });
+        ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
+      };
+      drawLine('pos', '#34d399');
+      drawLine('neu', '#cbd5e1');
+      drawLine('neg', '#fb7185');
+      // 日期刻度（最多 8 个）
+      ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+      const step = Math.max(1, Math.floor(n / 8));
+      for (let i=0;i<n;i+=step){ const x=pad+i*xStep; const d=series[i]; ctx.fillText((d.date||'').slice(5), x, H-6); }
+    }
+
+    function renderKeywords(items){
+      const box = document.getElementById('kwList'); if (!box) return;
+      box.innerHTML = '';
+      items.slice(0,20).forEach(it => {
+        const span = document.createElement('span');
+        span.className = 'kw';
+        span.textContent = `${it.word || it.keyword || ''} · ${it.count ?? it.frequency ?? 0}`;
+        box.appendChild(span);
+      });
+    }
+
+    function renderLatest(items){
+      const ul = document.getElementById('latestList'); if (!ul) return;
+      ul.innerHTML = '';
+      items.forEach(it => {
+        const li = document.createElement('li');
+        li.className = 'item';
+        const label = it.sentiment_label || '-';
+        const time = it.analysis_time || '-';
+        const title = it.title || it.news_id || '(无标题)';
+        let badgeClass = 'neu';
+        if (label.includes('正')) badgeClass = 'pos';
+        if (label.includes('负')) badgeClass = 'neg';
+        li.innerHTML = `<span class="badge ${badgeClass}">${label}</span> <span class="muted">${time}</span><br/>${title}`;
+        ul.appendChild(li);
+      });
+    }
+
+    // 分类初始化
+    async function initCategories(){
+      try {
+        const res = await fetch('/api/categories');
+        const data = await res.json();
+        const sel = document.getElementById('categorySelect');
+        if (data.status === 'success' && Array.isArray(data.categories)){
+          data.categories.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c; opt.textContent = c; sel.appendChild(opt);
+          });
+        }
+      } catch (e) { console.warn('加载分类失败', e); }
+    }
+
+    // 搜索与分页
+    const searchState = { page: 1, pages: 1, limit: 10, q: '' };
+
+    async function performSearch(page = 1){
+      const q = (document.getElementById('qInput')?.value || '').trim();
+      if (!q){
+        // 空关键词不发请求
+        document.getElementById('searchResults').innerHTML = '';
+        document.getElementById('pageInfo').textContent = '第 -/- 页';
+        searchState.page = 1; searchState.pages = 1;
+        return;
+      }
+      const category = document.getElementById('categorySelect')?.value || '';
+      const source = (document.getElementById('sourceInput')?.value || '').trim();
+      const startDate = document.getElementById('startDate')?.value || '';
+      const endDate = document.getElementById('endDate')?.value || '';
+      const limit = searchState.limit;
+      const offset = (page - 1) * limit;
+      const params = new URLSearchParams({ q, limit: String(limit), offset: String(offset) });
+      if (category) params.set('category', category);
+      if (source) params.set('source', source);
+      if (startDate) params.set('start_date', startDate);
+      if (endDate) params.set('end_date', endDate);
+      try {
+        const res = await fetch(`/api/search?${params.toString()}`);
+        const data = await res.json();
+        if (data.status !== 'success') throw new Error(data.message || '搜索失败');
+        renderSearchResults(data.results || [], data.total_count || 0, data.page || page, data.pages || 1, data.per_page || limit);
+        searchState.page = data.page || page; searchState.pages = data.pages || 1; searchState.q = q;
+        updatePagination(searchState.page, searchState.pages);
+      } catch (e) {
+        console.warn('搜索失败', e);
+      }
+    }
+
+    function renderSearchResults(items, total, page, pages, perPage){
+      const ul = document.getElementById('searchResults'); if (!ul) return;
+      ul.innerHTML = '';
+      if (!items.length){
+        ul.innerHTML = '<li class="item muted">暂无结果</li>';
+        document.getElementById('pageInfo').textContent = '第 -/- 页';
+        return;
+      }
+      items.forEach(n => {
+        const li = document.createElement('li');
+        li.className = 'item';
+        const title = n.title || '(无标题)';
+        const src = n.source_name || n.source || '';
+        const t = n.publish_time || n.time || '';
+        const url = n.url || '';
+        const head = `<div style="display:flex;justify-content:space-between;gap:8px;">`
+                    + `<span>${title}</span>`
+                    + `<span class="muted">${src} · ${t}</span>`
+                    + `</div>`;
+        if (url){
+          li.innerHTML = `<a href="${url}" target="_blank" style="color:inherit;text-decoration:none;">${head}</a>`;
+        } else {
+          li.innerHTML = head;
+        }
+        ul.appendChild(li);
+      });
+      document.getElementById('pageInfo').textContent = `第 ${page}/${pages} 页 · 共 ${total} 条`;
+    }
+
+    function updatePagination(page, pages){
+      const prev = document.getElementById('prevPage');
+      const next = document.getElementById('nextPage');
+      if (!prev || !next) return;
+      prev.disabled = page <= 1;
+      next.disabled = page >= pages;
+    }
+
+    function initDashboardAndSearch(){
+      fetchAnalysisHistory();
+      initCategories();
+      const btn = document.getElementById('searchBtn');
+      if (btn) btn.addEventListener('click', () => { performSearch(1); });
+      const prev = document.getElementById('prevPage');
+      const next = document.getElementById('nextPage');
+      if (prev) prev.addEventListener('click', () => { if (searchState.page > 1) performSearch(searchState.page - 1); });
+      if (next) next.addEventListener('click', () => { if (searchState.page < searchState.pages) performSearch(searchState.page + 1); });
+    }
+
+    initDashboardAndSearch();
+  </script>
+</body>
+</html>
